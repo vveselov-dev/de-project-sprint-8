@@ -1,0 +1,46 @@
+# Учебные материалы Yandex Practicum S8
+/sprint-stream-tasks/
+/Notebook.ipynb
+/old-yet-gold
+/kafka_config.py
+
+# Локальная конфигурация и секреты
+/kafka-env.sh
+.env
+.env.*
+/certs/
+*.jks
+*.keystore
+*.p12
+*.pfx
+
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Spark
+spark-warehouse/
+metastore_db/
+derby.log
+checkpoint/
+checkpoints/
+
+# IDE
+.idea/
+.vscode/
+
+# Временные файлы и логи
+*.log
+*.tmp
+*.bak
+
+# OS
+.DS_Store
+Thumbs.db
