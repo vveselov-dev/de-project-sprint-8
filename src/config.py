@@ -19,11 +19,10 @@ def jaas_escape(value: str) -> str:
 
 
 def get_kafka_options() -> dict:
-    """Возвращает параметры подключения к Kafka."""
+    """Возвращает параметры подключения к Kafka для чтения."""
 
     username = jaas_escape(os.environ["KAFKA_USERNAME"])
     password = jaas_escape(os.environ["KAFKA_PASSWORD"])
-
     group_prefix = os.environ["KAFKA_GROUP_PREFIX"]
 
     return {
@@ -36,12 +35,23 @@ def get_kafka_options() -> dict:
             f'password="{password}";'
         ),
         "kafka.group.id": group_prefix + str(uuid.uuid4()),
-        "kafka.ssl.truststore.location": os.environ["KAFKA_TRUSTSTORE_LOCATION"],
+        "kafka.ssl.truststore.location": os.environ[
+            "KAFKA_TRUSTSTORE_LOCATION"
+        ],
         "kafka.ssl.truststore.type": "JKS",
         "kafka.ssl.truststore.password": os.environ.get(
             "KAFKA_TRUSTSTORE_PASSWORD", "changeit"
         ),
     }
+
+
+def get_kafka_producer_options() -> dict:
+    """Возвращает параметры подключения Kafka для записи."""
+
+    options = get_kafka_options()
+    options.pop("kafka.group.id")
+
+    return options
 
 
 def create_spark_session(app_name: str) -> SparkSession:
