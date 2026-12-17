@@ -3,6 +3,8 @@
 /Notebook.ipynb
 /old-yet-gold
 /kafka_config.py
+/kafka_inspect.py
+/kafka_deserialize.py
 
 # Локальная конфигурация и секреты
 /kafka-env.sh
