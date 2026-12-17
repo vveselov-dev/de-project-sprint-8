@@ -1,10 +1,4 @@
-CREATE TABLE IF NOT EXISTS public.subscribers_restaurants (
-    id serial4 NOT NULL,
-    client_id varchar NOT NULL,
-    restaurant_id varchar NOT NULL,
-    CONSTRAINT pk_subscribers_restaurants PRIMARY KEY (id)
-);
-
+sql
 INSERT INTO public.subscribers_restaurants (client_id, restaurant_id)
 SELECT v.client_id, v.restaurant_id
 FROM (
@@ -26,3 +20,4 @@ WHERE NOT EXISTS (
     WHERE s.client_id = v.client_id
       AND s.restaurant_id = v.restaurant_id
 );
+
